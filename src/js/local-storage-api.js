@@ -8,9 +8,12 @@ refs.form.addEventListener('submit', handleLocalStorage);
 const { taskName, taskDescription } = refs.form.elements;
 
 function handleLocalStorage(event) {
-  if (taskName.value && taskDescription.value) {
-    event.preventDefault();
+  event.preventDefault();
 
+  if (!taskName.value && taskDescription.value) {
+    alert('Заповніть усі поля!');
+    return;
+  } else {
     const STORAGE_KEY = 'list-value';
 
     let createArr;
@@ -30,7 +33,5 @@ function handleLocalStorage(event) {
     createMarkUp(handleMarkUp());
 
     refs.form.reset();
-    return;
   }
-  alert('Заповніть усі поля!');
 }
